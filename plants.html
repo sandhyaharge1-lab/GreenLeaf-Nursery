@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Plants - GreenLeaf Nursery</title>
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+rel="stylesheet">
+
+<link rel="stylesheet"
+href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+<style>
+
+body {
+    background:#f5fbf5;
+    font-family:Arial;
+}
+
+.navbar {
+    background:#1b5e20;
+}
+
+.navbar-brand {
+    font-size:25px;
+    font-weight:bold;
+}
+
+.page-title {
+    padding:50px 0 30px;
+}
+
+.plant-card {
+    border:none;
+    border-radius:18px;
+    overflow:hidden;
+    box-shadow:0 5px 20px rgba(0,0,0,0.1);
+    transition:0.3s;
+}
+
+.plant-card:hover {
+    transform:translateY(-8px);
+}
+
+.plant-card img {
+    height:230px;
+    width:100%;
+    object-fit:cover;
+}
+
+.price {
+    color:#2e7d32;
+    font-size:21px;
+    font-weight:bold;
+}
+
+footer {
+    background:#123b16;
+    color:white;
+    margin-top:80px;
+    padding:30px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+<div class="container">
+
+<a class="navbar-brand" href="index.html">
+🌿 GreenLeaf Nursery
+</a>
+
+
+<button class="navbar-toggler"
+data-bs-toggle="collapse"
+data-bs-target="#menu">
+
+<span class="navbar-toggler-icon"></span>
+
+</button>
+
+
+<div class="collapse navbar-collapse"
+id="menu">
+
+<ul class="navbar-nav ms-auto">
+
+
+<li class="nav-item">
+<a class="nav-link" href="index.html">
+Home
+</a>
+</li>
+
+
+<li class="nav-item">
+<a class="nav-link active" href="plants.html">
+Plants
+</a>
+</li>
+
+
+<li class="nav-item">
+<a class="nav-link" href="orders.html">
+Orders
+</a>
+</li>
+
+
+<li class="nav-item">
+<a class="nav-link" href="add-plant.html">
+Add Plant
+</a>
+</li>
+
+
+<li class="nav-item">
+<a class="nav-link" href="stock.html">
+Stock
+</a>
+</li>
+
+
+<li class="nav-item">
+<a class="nav-link" href="logout.html">
+Logout
+</a>
+</li>
+
+
+</ul>
+
+</div>
+
+</div>
+
+</nav>
+
+
+<!-- TITLE -->
+
+<div class="container page-title text-center">
+
+<h1 class="text-success fw-bold">
+Explore Our Plants 🌱
+</h1>
+
+<p class="text-muted">
+Choose your favourite plant and bring nature home.
+</p>
+
+</div>
+
+
+<!-- PLANTS -->
+
+<div class="container">
+
+<div class="row g-4"
+id="plantContainer">
+
+</div>
+
+</div>
+
+
+<!-- BUY MODAL -->
+
+<div class="modal fade"
+id="buyModal">
+
+<div class="modal-dialog">
+
+<div class="modal-content">
+
+
+<div class="modal-header bg-success text-white">
+
+<h5 class="modal-title">
+Buy Plant
+</h5>
+
+<button class="btn-close btn-close-white"
+data-bs-dismiss="modal">
+</button>
+
+</div>
+
+
+<div class="modal-body">
+
+
+<h5 id="selectedPlant"></h5>
+
+
+<p>
+
+Price:
+₹<span id="selectedPrice"></span>
+
+</p>
+
+
+<label class="form-label">
+Quantity
+</label>
+
+<input type="number"
+id="quantity"
+class="form-control"
+min="1"
+value="1">
+
+
+<div class="alert alert-success mt-3">
+
+Total:
+₹<span id="totalPrice">0</span>
+
+</div>
+
+
+</div>
+
+
+<div class="modal-footer">
+
+<button class="btn btn-secondary"
+data-bs-dismiss="modal">
+
+Cancel
+
+</button>
+
+
+<button class="btn btn-success"
+onclick="buyPlant()">
+
+<i class="bi bi-cart-check"></i>
+
+Confirm Purchase
+
+</button>
+
+</div>
+
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+<div class="container text-center">
+
+<h4>
+🌿 GreenLeaf Nursery
+</h4>
+
+<p>
+Grow green. Live green.
+</p>
+
+<p class="mb-0">
+© 2026 GreenLeaf Nursery
+</p>
+
+</div>
+
+</footer>
+
+
+<script>
+
+var plants =
+JSON.parse(localStorage.getItem("plants"));
+
+
+if(!plants) {
+
+plants = [
+
+{
+id:1,
+name:"Aloe Vera",
+price:150,
+stock:10,
+image:"https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=700&q=80"
+},
+
+{
+id:2,
+name:"Rose Plant",
+price:250,
+stock:8,
+image:"https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=80"
+},
+
+{
+id:3,
+name:"Money Plant",
+price:180,
+stock:15,
+image:"https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=700&q=80"
+},
+
+{
+id:4,
+name:"Snake Plant",
+price:300,
+stock:7,
+image:"https://images.unsplash.com/photo-1593482892290-f54927ae2c4d?auto=format&fit=crop&w=700&q=80"
+},
+
+{
+id:5,
+name:"Peace Lily",
+price:220,
+stock:12,
+image:"https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?auto=format&fit=crop&w=700&q=80"
+},
+
+{
+id:6,
+name:"Cactus",
+price:200,
+stock:9,
+image:"https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=700&q=80"
+}
+
+];
+
+
+localStorage.setItem(
+"plants",
+JSON.stringify(plants)
+);
+
+}
+
+
+var selectedPlantId;
+
+
+function displayPlants() {
+
+
+var container =
+document.getElementById("plantContainer");
+
+
+container.innerHTML = "";
+
+
+plants.forEach(function(plant) {
+
+
+var button;
+
+
+if(plant.stock > 0) {
+
+button = `
+
+<button class="btn btn-success w-100"
+onclick="openBuy(${plant.id})">
+
+<i class="bi bi-cart-plus"></i>
+
+Buy Plant
+
+</button>
+
+`;
+
+}
+
+else {
+
+button = `
+
+<button class="btn btn-secondary w-100"
+disabled>
+
+Out of Stock
+
+</button>
+
+`;
+
+}
+
+
+container.innerHTML += `
+
+<div class="col-md-4">
+
+<div class="card plant-card h-100">
+
+
+<img src="${plant.image}"
+alt="${plant.name}">
+
+
+<div class="card-body">
+
+
+<h4>
+${plant.name}
+</h4>
+
+
+<p class="text-muted">
+
+<i class="bi bi-box"></i>
+
+Available Stock:
+${plant.stock}
+
+</p>
+
+
+<div class="d-flex
+justify-content-between
+align-items-center
+mb-3">
+
+
+<span class="price">
+₹${plant.price}
+</span>
+
+
+</div>
+
+
+${button}
+
+
+</div>
+
+</div>
+
+</div>
+
+`;
+
+});
+
+}
+
+
+function openBuy(id) {
+
+
+selectedPlantId = id;
+
+
+var plant =
+plants.find(function(p) {
+
+return p.id == id;
+
+});
+
+
+document.getElementById("selectedPlant")
+.innerText = plant.name;
+
+
+document.getElementById("selectedPrice")
+.innerText = plant.price;
+
+
+document.getElementById("quantity")
+.value = 1;
+
+
+updateTotal();
+
+
+var modal =
+new bootstrap.Modal(
+document.getElementById("buyModal")
+);
+
+
+modal.show();
+
+}
+
+
+document.getElementById("quantity")
+.addEventListener(
+"input",
+updateTotal
+);
+
+
+function updateTotal() {
+
+
+var plant =
+plants.find(function(p) {
+
+return p.id == selectedPlantId;
+
+});
+
+
+if(plant) {
+
+
+var quantity =
+parseInt(
+document.getElementById("quantity").value
+) || 0;
+
+
+document.getElementById("totalPrice")
+.innerText =
+plant.price * quantity;
+
+}
+
+}
+
+
+function buyPlant() {
+
+
+var plant =
+plants.find(function(p) {
+
+return p.id == selectedPlantId;
+
+});
+
+
+var quantity =
+parseInt(
+document.getElementById("quantity").value
+);
+
+
+if(quantity <= 0 ||
+quantity > plant.stock) {
+
+alert(
+"Invalid quantity or insufficient stock!"
+);
+
+return;
+
+}
+
+
+var orders =
+JSON.parse(
+localStorage.getItem("orders")
+) || [];
+
+
+var order = {
+
+id:Date.now(),
+
+plant:plant.name,
+
+quantity:quantity,
+
+price:plant.price,
+
+total:plant.price * quantity,
+
+date:new Date().toLocaleDateString()
+
+};
+
+
+orders.push(order);
+
+
+localStorage.setItem(
+"orders",
+JSON.stringify(orders)
+);
+
+
+plant.stock -= quantity;
+
+
+localStorage.setItem(
+"plants",
+JSON.stringify(plants)
+);
+
+
+alert(
+"Plant purchased successfully! 🌱"
+);
+
+
+window.location.href =
+"orders.html";
+
+}
+
+
+displayPlants();
+
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

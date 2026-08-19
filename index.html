@@ -1,0 +1,626 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>GreenLeaf Nursery - Home</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <style>
+
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f5fbf5;
+        }
+
+        .navbar {
+            background-color: #1b5e20;
+        }
+
+        .navbar-brand {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .navbar-brand i {
+            color: #a5d6a7;
+        }
+
+        .nav-link {
+            color: white !important;
+            margin-left: 8px;
+        }
+
+        .nav-link:hover {
+            color: #a5d6a7 !important;
+        }
+
+        .hero {
+            min-height: 550px;
+            display: flex;
+            align-items: center;
+
+            background:
+                linear-gradient(rgba(0,70,0,0.55),
+                rgba(0,50,0,0.55)),
+                url("https://images.unsplash.com/photo-1416879595882-3373a0480b5b?auto=format&fit=crop&w=1600&q=80");
+
+            background-size: cover;
+            background-position: center;
+
+            color: white;
+        }
+
+        .hero h1 {
+            font-size: 55px;
+            font-weight: bold;
+        }
+
+        .hero p {
+            font-size: 20px;
+        }
+
+        .hero .btn {
+            padding: 12px 30px;
+            border-radius: 30px;
+        }
+
+        .feature-card {
+            border: none;
+            border-radius: 15px;
+            padding: 25px;
+            text-align: center;
+            background: white;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .feature-icon {
+            font-size: 40px;
+            color: #2e7d32;
+        }
+
+        .plant-card {
+            border: none;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: 0.3s;
+        }
+
+        .plant-card:hover {
+            transform: translateY(-8px);
+        }
+
+        .plant-card img {
+            height: 220px;
+            object-fit: cover;
+        }
+
+        .price {
+            color: #2e7d32;
+            font-size: 20px;
+            font-weight: bold;
+        }
+
+        footer {
+            background-color: #123b16;
+            color: white;
+            padding: 30px 0;
+        }
+
+        footer i {
+            font-size: 22px;
+            margin: 8px;
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- NAVBAR -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container">
+
+        <a class="navbar-brand" href="index.html">
+
+            <i class="bi bi-flower1"></i>
+            GreenLeaf Nursery
+
+        </a>
+
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <div class="collapse navbar-collapse"
+             id="navbarMenu">
+
+            <ul class="navbar-nav ms-auto">
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="index.html">
+
+                        <i class="bi bi-house"></i>
+                        Home
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="plants.html">
+
+                        <i class="bi bi-flower2"></i>
+                        Plants
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="orders.html">
+
+                        <i class="bi bi-bag"></i>
+                        Orders
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="add-plant.html">
+
+                        <i class="bi bi-plus-circle"></i>
+                        Add Plant
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="stock.html">
+
+                        <i class="bi bi-box-seam"></i>
+                        Stock
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="login.html">
+
+                        <i class="bi bi-box-arrow-in-right"></i>
+                        Login
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="register.html">
+
+                        <i class="bi bi-person-plus"></i>
+                        Register
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="logout.html">
+
+                        <i class="bi bi-box-arrow-right"></i>
+                        Logout
+
+                    </a>
+
+                </li>
+
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+<!-- HERO -->
+
+<section class="hero">
+
+    <div class="container">
+
+        <div class="row">
+
+            <div class="col-lg-7">
+
+                <h1>
+                    Bring Nature<br>
+                    Into Your Home 🌿
+                </h1>
+
+                <p class="mt-3">
+
+                    Discover beautiful plants and make your
+                    home greener, healthier and happier.
+
+                </p>
+
+
+                <div class="mt-4">
+
+                    <a href="plants.html"
+                       class="btn btn-success me-2">
+
+                        <i class="bi bi-flower2"></i>
+                        Explore Plants
+
+                    </a>
+
+
+                    <a href="register.html"
+                       class="btn btn-outline-light">
+
+                        <i class="bi bi-person-plus"></i>
+                        Join Us
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FEATURES -->
+
+<section class="py-5">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="fw-bold text-success">
+                Why Choose GreenLeaf?
+            </h2>
+
+            <p class="text-muted">
+                Everything you need to grow your own green space.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-flower1"></i>
+                    </div>
+
+                    <h4 class="mt-3">
+                        Healthy Plants
+                    </h4>
+
+                    <p class="text-muted">
+                        Fresh and healthy plants for your
+                        home and garden.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-cart-check"></i>
+                    </div>
+
+                    <h4 class="mt-3">
+                        Easy Shopping
+                    </h4>
+
+                    <p class="text-muted">
+                        Browse plants and purchase your
+                        favourite ones easily.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="feature-card">
+
+                    <div class="feature-icon">
+                        <i class="bi bi-truck"></i>
+                    </div>
+
+                    <h4 class="mt-3">
+                        Easy Orders
+                    </h4>
+
+                    <p class="text-muted">
+                        View and manage your plant orders.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- POPULAR PLANTS -->
+
+<section class="py-5 bg-white">
+
+    <div class="container">
+
+        <div class="text-center mb-5">
+
+            <h2 class="fw-bold text-success">
+                Popular Plants 🌱
+            </h2>
+
+            <p class="text-muted">
+                Explore some of our favourite plants.
+            </p>
+
+        </div>
+
+
+        <div class="row g-4">
+
+
+            <div class="col-md-4">
+
+                <div class="card plant-card">
+
+                    <img src="https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=700&q=80"
+                         class="card-img-top"
+                         alt="Aloe Vera">
+
+                    <div class="card-body">
+
+                        <h5>
+                            Aloe Vera
+                        </h5>
+
+                        <p class="text-muted">
+                            Easy to grow indoor plant.
+                        </p>
+
+                        <div class="d-flex justify-content-between">
+
+                            <span class="price">
+                                ₹150
+                            </span>
+
+                            <a href="plants.html"
+                               class="btn btn-success">
+
+                                View Plant
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="card plant-card">
+
+                    <img src="https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=80"
+                         class="card-img-top"
+                         alt="Rose Plant">
+
+                    <div class="card-body">
+
+                        <h5>
+                            Rose Plant
+                        </h5>
+
+                        <p class="text-muted">
+                            Beautiful flowering plant.
+                        </p>
+
+                        <div class="d-flex justify-content-between">
+
+                            <span class="price">
+                                ₹250
+                            </span>
+
+                            <a href="plants.html"
+                               class="btn btn-success">
+
+                                View Plant
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <div class="col-md-4">
+
+                <div class="card plant-card">
+
+                    <img src="https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=700&q=80"
+                         class="card-img-top"
+                         alt="Money Plant">
+
+                    <div class="card-body">
+
+                        <h5>
+                            Money Plant
+                        </h5>
+
+                        <p class="text-muted">
+                            Perfect indoor decorative plant.
+                        </p>
+
+                        <div class="d-flex justify-content-between">
+
+                            <span class="price">
+                                ₹180
+                            </span>
+
+                            <a href="plants.html"
+                               class="btn btn-success">
+
+                                View Plant
+
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+        </div>
+
+
+        <div class="text-center mt-5">
+
+            <a href="plants.html"
+               class="btn btn-success btn-lg">
+
+                View All Plants
+                <i class="bi bi-arrow-right"></i>
+
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- FOOTER -->
+
+<footer>
+
+    <div class="container text-center">
+
+        <h4>
+            🌿 GreenLeaf Nursery
+        </h4>
+
+        <p>
+            Making your world greener, one plant at a time.
+        </p>
+
+        <div>
+
+            <i class="bi bi-facebook"></i>
+            <i class="bi bi-instagram"></i>
+            <i class="bi bi-twitter"></i>
+
+        </div>
+
+        <hr>
+
+        <p class="mb-0">
+            © 2026 GreenLeaf Nursery. All Rights Reserved.
+        </p>
+
+    </div>
+
+</footer>
+
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+</body>
+
+</html>

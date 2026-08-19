@@ -1,0 +1,1019 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Add Plant - GreenLeaf Nursery</title>
+
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+
+    <style>
+
+        body {
+            background: #f5fbf5;
+            font-family: Arial, sans-serif;
+        }
+
+
+        /* NAVBAR */
+
+        .navbar {
+            background-color: #1b5e20;
+        }
+
+        .navbar-brand {
+            font-size: 25px;
+            font-weight: bold;
+        }
+
+        .nav-link {
+            color: white !important;
+            margin-left: 10px;
+        }
+
+        .nav-link:hover {
+            color: #a5d6a7 !important;
+        }
+
+
+        /* PAGE */
+
+        .page-header {
+            padding: 50px 0 20px;
+        }
+
+
+        /* FORM CARD */
+
+        .add-box {
+            max-width: 850px;
+
+            margin: 20px auto 60px;
+
+            background: white;
+
+            padding: 40px;
+
+            border-radius: 20px;
+
+            box-shadow:
+                0 8px 25px
+                rgba(0,0,0,0.10);
+        }
+
+
+        /* FORM */
+
+        .form-label {
+            font-weight: bold;
+            color: #333;
+        }
+
+
+        .form-select,
+        .form-control {
+
+            padding: 12px;
+
+            border-radius: 10px;
+
+            border: 1px solid #ced4da;
+
+        }
+
+
+        .form-select:focus,
+        .form-control:focus {
+
+            border-color: #2e7d32;
+
+            box-shadow:
+                0 0 0 0.2rem
+                rgba(46,125,50,0.15);
+
+        }
+
+
+        /* PLANT PREVIEW */
+
+        .plant-preview {
+
+            background: #f1f8f1;
+
+            border-radius: 15px;
+
+            padding: 20px;
+
+            margin-top: 25px;
+
+        }
+
+
+        .plant-image {
+
+            width: 100%;
+
+            height: 250px;
+
+            object-fit: cover;
+
+            border-radius: 15px;
+
+        }
+
+
+        .plant-name {
+
+            color: #1b5e20;
+
+            font-size: 25px;
+
+            font-weight: bold;
+
+        }
+
+
+        .price {
+
+            color: #2e7d32;
+
+            font-size: 24px;
+
+            font-weight: bold;
+
+        }
+
+
+        /* TOTAL */
+
+        .total-box {
+
+            background: #e8f5e9;
+
+            border-radius: 12px;
+
+            padding: 15px;
+
+            margin-top: 20px;
+
+        }
+
+
+        .total-price {
+
+            color: #1b5e20;
+
+            font-size: 24px;
+
+            font-weight: bold;
+
+        }
+
+
+        /* BUTTON */
+
+        .add-btn {
+
+            background: #2e7d32;
+
+            color: white;
+
+            border: none;
+
+            padding: 13px;
+
+            border-radius: 10px;
+
+            font-size: 17px;
+
+            font-weight: bold;
+
+        }
+
+
+        .add-btn:hover {
+
+            background: #1b5e20;
+
+            color: white;
+
+        }
+
+
+        /* FOOTER */
+
+        footer {
+
+            background: #123b16;
+
+            color: white;
+
+            padding: 30px;
+
+        }
+
+    </style>
+
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar navbar-expand-lg navbar-dark">
+
+    <div class="container">
+
+        <a class="navbar-brand"
+           href="index.html">
+
+            <i class="bi bi-flower1"></i>
+
+            GreenLeaf Nursery
+
+        </a>
+
+
+        <button class="navbar-toggler"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#navbarMenu">
+
+            <span class="navbar-toggler-icon"></span>
+
+        </button>
+
+
+        <div class="collapse navbar-collapse"
+             id="navbarMenu">
+
+            <ul class="navbar-nav ms-auto">
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="index.html">
+
+                        <i class="bi bi-house"></i>
+
+                        Home
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="plants.html">
+
+                        <i class="bi bi-flower2"></i>
+
+                        Plants
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="orders.html">
+
+                        <i class="bi bi-bag"></i>
+
+                        Orders
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link active"
+                       href="add-plant.html">
+
+                        <i class="bi bi-plus-circle"></i>
+
+                        Add Plant
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="stock.html">
+
+                        <i class="bi bi-box-seam"></i>
+
+                        Stock
+
+                    </a>
+
+                </li>
+
+
+                <li class="nav-item">
+
+                    <a class="nav-link"
+                       href="logout.html">
+
+                        <i class="bi bi-box-arrow-right"></i>
+
+                        Logout
+
+                    </a>
+
+                </li>
+
+
+            </ul>
+
+        </div>
+
+    </div>
+
+</nav>
+
+
+
+<!-- ================= PAGE HEADER ================= -->
+
+<div class="container">
+
+    <div class="page-header text-center">
+
+        <h1 class="text-success fw-bold">
+
+            <i class="bi bi-plus-circle"></i>
+
+            Add New Plant
+
+        </h1>
+
+        <p class="text-muted">
+
+            Select a plant and add it to nursery stock.
+
+        </p>
+
+    </div>
+
+
+    <!-- ================= ADD PLANT BOX ================= -->
+
+    <div class="add-box">
+
+
+        <form onsubmit="addPlant(event)">
+
+
+            <!-- SELECT PLANT -->
+
+            <div class="mb-4">
+
+                <label class="form-label">
+
+                    <i class="bi bi-flower1 text-success"></i>
+
+                    Select Plant
+
+                </label>
+
+
+                <select id="plantSelect"
+                        class="form-select"
+                        onchange="showPlantDetails()"
+                        required>
+
+                    <option value="">
+
+                        -- Select a Plant --
+
+                    </option>
+
+                    <option value="Aloe Vera">
+
+                        Aloe Vera
+
+                    </option>
+
+                    <option value="Rose Plant">
+
+                        Rose Plant
+
+                    </option>
+
+                    <option value="Money Plant">
+
+                        Money Plant
+
+                    </option>
+
+                    <option value="Snake Plant">
+
+                        Snake Plant
+
+                    </option>
+
+                    <option value="Peace Lily">
+
+                        Peace Lily
+
+                    </option>
+
+                    <option value="Cactus">
+
+                        Cactus
+
+                    </option>
+
+                    <option value="Tulsi">
+
+                        Tulsi
+
+                    </option>
+
+                    <option value="Jasmine">
+
+                        Jasmine
+
+                    </option>
+
+                    <option value="Lavender">
+
+                        Lavender
+
+                    </option>
+
+                    <option value="Areca Palm">
+
+                        Areca Palm
+
+                    </option>
+
+                </select>
+
+            </div>
+
+
+
+            <!-- PLANT PREVIEW -->
+
+            <div id="plantPreview"
+                 class="plant-preview"
+                 style="display:none;">
+
+
+                <div class="row align-items-center">
+
+
+                    <!-- IMAGE -->
+
+                    <div class="col-md-5">
+
+                        <img id="plantImage"
+                             class="plant-image"
+                             src=""
+                             alt="Plant">
+
+                    </div>
+
+
+                    <!-- DETAILS -->
+
+                    <div class="col-md-7">
+
+
+                        <div class="plant-name"
+                             id="plantName">
+
+                        </div>
+
+
+                        <p class="text-muted mt-2">
+
+                            <i class="bi bi-flower2"></i>
+
+                            Healthy and fresh nursery plant
+
+                        </p>
+
+
+                        <p class="mb-1">
+
+                            <strong>
+
+                                Price:
+
+                            </strong>
+
+                        </p>
+
+
+                        <div class="price">
+
+                            ₹<span id="plantPrice">
+
+                                0
+
+                            </span>
+
+                        </div>
+
+
+                    </div>
+
+
+                </div>
+
+            </div>
+
+
+
+            <!-- QUANTITY -->
+
+            <div class="mt-4">
+
+                <label class="form-label">
+
+                    <i class="bi bi-box-seam text-success"></i>
+
+                    Quantity
+
+                </label>
+
+
+                <input type="number"
+                       id="plantQuantity"
+                       class="form-control"
+                       min="1"
+                       value="1"
+                       onchange="calculateTotal()"
+                       oninput="calculateTotal()"
+                       required>
+
+            </div>
+
+
+
+            <!-- TOTAL -->
+
+            <div class="total-box">
+
+                <div class="d-flex
+                            justify-content-between
+                            align-items-center">
+
+                    <div>
+
+                        <strong>
+
+                            Total Stock Value
+
+                        </strong>
+
+                        <br>
+
+                        <small class="text-muted">
+
+                            Price × Quantity
+
+                        </small>
+
+                    </div>
+
+
+                    <div class="total-price">
+
+                        ₹<span id="totalPrice">
+
+                            0
+
+                        </span>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+
+            <!-- BUTTON -->
+
+            <button type="submit"
+                    class="add-btn w-100 mt-4">
+
+                <i class="bi bi-plus-circle"></i>
+
+                Add Plant to Nursery
+
+            </button>
+
+
+        </form>
+
+
+    </div>
+
+</div>
+
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+    <div class="container text-center">
+
+        <h4>
+
+            🌿 GreenLeaf Nursery
+
+        </h4>
+
+        <p>
+
+            Making your world greener,
+            one plant at a time.
+
+        </p>
+
+        <p class="mb-0">
+
+            © 2026 GreenLeaf Nursery.
+            All Rights Reserved.
+
+        </p>
+
+    </div>
+
+</footer>
+
+
+
+<!-- ================= JAVASCRIPT ================= -->
+
+<script>
+
+
+/* PLANT INFORMATION */
+
+var plantData = {
+
+
+    "Aloe Vera": {
+
+        price: 150,
+
+        image:
+        "https://images.unsplash.com/photo-1497250681960-ef046c08a56e?auto=format&fit=crop&w=700&q=80"
+
+    },
+
+
+    "Rose Plant": {
+
+        price: 250,
+
+        image:
+        "https://images.unsplash.com/photo-1490750967868-88aa4486c946?auto=format&fit=crop&w=700&q=80"
+
+    },
+
+
+    "Money Plant": {
+
+        price: 180,
+
+        image:
+        "https://images.unsplash.com/photo-1501004318641-b39e6451bec6?auto=format&fit=crop&w=700&q=80"
+
+    },
+
+
+    "Snake Plant": {
+
+        price: 300,
+
+        image:
+        "https://images.unsplash.com/photo-1593482892290-f54927ae2c4d?auto=format&fit=crop&w=700&q=80"
+
+    },
+
+
+    "Peace Lily": {
+
+        price: 220,
+
+        image:
+        "https://images.unsplash.com/photo-1593691509543-c55fb32e5cee?auto=format&fit=crop&w=700&q=80"
+
+    },
+
+
+    "Cactus": {
+
+        price: 200,
+
+        image:
+        "https://images.unsplash.com/photo-1459411621453-7b03977f4bfc?auto=format&fit=crop&w=700&q=80"
+
+    },
+
+
+    "Tulsi": {
+
+        price: 100,
+
+        image:
+        "https://images.unsplash.com/photo-1611073762275-0f3f9b9c4d4d?auto=format&fit=crop&w=700&q=80"
+
+    },
+
+
+    "Jasmine": {
+
+        price: 200,
+
+        image:
+        "https://images.unsplash.com/photo-1494625927555-6ec4433b157d?auto=format&fit=crop&w=700&q=80"
+
+    },
+
+
+    "Lavender": {
+
+        price: 350,
+
+        image:
+        "https://images.unsplash.com/photo-1499002238440-d264edd596ec?auto=format&fit=crop&w=700&q=80"
+
+    },
+
+
+    "Areca Palm": {
+
+        price: 400,
+
+        image:
+        "https://images.unsplash.com/photo-1545239351-1141bd82e8a6?auto=format&fit=crop&w=700&q=80"
+
+    }
+
+};
+
+
+
+/* SHOW PLANT DETAILS */
+
+function showPlantDetails() {
+
+
+    var plantName =
+        document.getElementById("plantSelect").value;
+
+
+    var preview =
+        document.getElementById("plantPreview");
+
+
+    if (plantName === "") {
+
+        preview.style.display = "none";
+
+        document.getElementById("totalPrice")
+            .innerText = "0";
+
+        return;
+
+    }
+
+
+    var plant =
+        plantData[plantName];
+
+
+    document.getElementById("plantName")
+        .innerText = plantName;
+
+
+    document.getElementById("plantPrice")
+        .innerText = plant.price;
+
+
+    document.getElementById("plantImage")
+        .src = plant.image;
+
+
+    preview.style.display = "block";
+
+
+    calculateTotal();
+
+}
+
+
+
+/* CALCULATE TOTAL */
+
+function calculateTotal() {
+
+
+    var plantName =
+        document.getElementById("plantSelect").value;
+
+
+    if (plantName === "") {
+
+        return;
+
+    }
+
+
+    var quantity =
+        parseInt(
+            document.getElementById("plantQuantity").value
+        ) || 0;
+
+
+    var price =
+        plantData[plantName].price;
+
+
+    var total =
+        price * quantity;
+
+
+    document.getElementById("totalPrice")
+        .innerText = total;
+
+}
+
+
+
+/* ADD PLANT */
+
+function addPlant(event) {
+
+
+    event.preventDefault();
+
+
+    var plantName =
+        document.getElementById("plantSelect").value;
+
+
+    var quantity =
+        parseInt(
+            document.getElementById("plantQuantity").value
+        );
+
+
+    if (plantName === "") {
+
+        alert("Please select a plant.");
+
+        return;
+
+    }
+
+
+    if (quantity <= 0) {
+
+        alert("Please enter a valid quantity.");
+
+        return;
+
+    }
+
+
+    var selectedPlant =
+        plantData[plantName];
+
+
+    /* GET EXISTING PLANTS */
+
+    var plants =
+        JSON.parse(
+            localStorage.getItem("plants")
+        ) || [];
+
+
+    /* CHECK IF PLANT ALREADY EXISTS */
+
+    var existingPlant =
+        plants.find(function(plant) {
+
+            return plant.name === plantName;
+
+        });
+
+
+
+    if (existingPlant) {
+
+
+        /* ADD TO EXISTING STOCK */
+
+        existingPlant.stock =
+            existingPlant.stock + quantity;
+
+
+        /* KEEP PRICE SAME */
+
+        existingPlant.price =
+            selectedPlant.price;
+
+
+    }
+
+    else {
+
+
+        /* CREATE NEW PLANT */
+
+        var newPlant = {
+
+            id: Date.now(),
+
+            name: plantName,
+
+            price: selectedPlant.price,
+
+            stock: quantity,
+
+            image: selectedPlant.image
+
+        };
+
+
+        plants.push(newPlant);
+
+    }
+
+
+
+    /* SAVE DATA */
+
+    localStorage.setItem(
+        "plants",
+        JSON.stringify(plants)
+    );
+
+
+
+    /* SUCCESS MESSAGE */
+
+    alert(
+
+        plantName +
+        " added successfully! 🌱\n\n" +
+
+        "Quantity: " +
+        quantity +
+
+        "\nPrice: ₹" +
+        selectedPlant.price +
+
+        "\nTotal Value: ₹" +
+        (selectedPlant.price * quantity)
+
+    );
+
+
+
+    /* GO TO STOCK */
+
+    window.location.href =
+        "stock.html";
+
+}
+
+
+</script>
+
+
+</body>
+
+</html>
